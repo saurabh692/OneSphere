@@ -1,0 +1,246 @@
+/* Change the color scheme here; both pages use these values. */
+:root {
+  --primary: #5b3df5;
+  --primary-dark: #4527d6;
+  --accent: #22d3ee;
+  --primary-soft: #e6e1ff;
+  --text: #1b1740;
+  --muted: #5f5b7d;
+  --border: #9a97b8;
+  --surface: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--text);
+  background: var(--surface);
+  font-family: 'Segoe UI Variable Display', 'Segoe UI', system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+/* Layout */
+.auth {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100vh;
+}
+
+.brand {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  padding: 40px;
+  color: #fff;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(109, 74, 255, 0.55), transparent 55%),
+    radial-gradient(circle at 90% 100%, rgba(34, 211, 238, 0.3), transparent 45%),
+    #12104a;
+}
+
+.brand .logo {
+  align-self: flex-start;
+}
+
+.panel {
+  display: grid;
+  place-items: center;
+  padding: 40px 24px;
+}
+
+.panel-content {
+  width: 100%;
+  max-width: 360px;
+  animation: rise 0.5s ease-out;
+}
+
+/* Logo */
+.logo {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.logo svg {
+  width: 44px;
+  height: 44px;
+}
+
+/* Orb: centered in the brand panel */
+.orb {
+  width: min(320px, 65%);
+  margin: auto 0;
+  animation: float 6s ease-in-out infinite;
+  filter: drop-shadow(0 0 40px rgba(109, 74, 255, 0.7));
+}
+
+.orbit {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.25);
+  stroke-width: 1;
+}
+
+.land {
+  fill: #67e8f9;
+  fill-opacity: 0.55;
+}
+
+.map {
+  animation: pan 40s linear infinite;
+}
+
+.tagline {
+  position: relative;
+  margin: 0;
+  color: #c9c4f5;
+  font-size: 16px;
+}
+
+/* Form */
+h1 {
+  margin: 0 0 32px;
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.field {
+  margin-bottom: 20px;
+}
+
+label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+input,
+button {
+  width: 100%;
+  height: 48px;
+  border-radius: 8px;
+  font: inherit;
+}
+
+input {
+  padding: 0 14px;
+  color: inherit;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-soft);
+}
+
+button {
+  color: #fff;
+  background: linear-gradient(135deg, var(--primary), #7c5cff);
+  border: 0;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+
+button:hover {
+  background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+a {
+  color: var(--primary);
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
+.message {
+  margin: 0 0 16px;
+  font-size: 14px;
+}
+
+.message:empty {
+  margin: 0;
+}
+
+.switch {
+  margin: 24px 0 0;
+  color: var(--muted);
+}
+
+/* Animations */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@keyframes pan {
+  to {
+    transform: translateX(-232px);
+  }
+}
+
+@keyframes float {
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* Phones and small tablets: brand panel becomes a header */
+@media (max-width: 800px) {
+  .auth {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+  }
+
+  .brand {
+    padding: 24px;
+  }
+
+  .orb,
+  .tagline {
+    display: none;
+  }
+
+  .panel {
+    place-items: start center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel-content {
+    animation: none;
+  }
+
+  .orb,
+  .map {
+    animation: none;
+  }
+
+  .orbit-dot {
+    display: none;
+  }
+}
